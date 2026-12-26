@@ -1,20 +1,40 @@
-<<<<<<< HEAD
-# React + Vite
+# Food Basics Unit-Price Comparator
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React + Vite web app for comparing grocery staples at Food Basics by normalized unit cost (`g`, `ml`, or `ea`), regular vs. sale pricing, and protein-per-dollar efficiency.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Quick Aisle Compare**: Side-by-side per-100g calculator for quick shelf checks.
+- **Search, Filter & Sort**: Search by brand or item, filter by aisle (`Produce`, `Dairy & Eggs`, `Pantry`), toggle **Deals only**, and sort by best unit ratio, lowest price, or protein efficiency.
+- **Grocery-Aisle Theme**: Forest-green and cream styling with human-readable aisle labels, strikethrough regular prices, and sale badges.
 
-## React Compiler
+## Project Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```text
+src/
+├── components/
+│   ├── QuickCompareCard.jsx
+│   ├── Toolbar.jsx
+│   └── StaplesTable.jsx
+├── data/
+│   └── staples.json
+├── styles/
+│   └── theme.css
+├── utils/
+│   ├── labels.js
+│   └── ratios.js
+└── App.jsx
+```
 
-## Expanding the Oxlint configuration
+## Run Locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-=======
-# food-basics-ratio
->>>>>>> 6f8f5cdf0585d5b505e24e48430bd76e8ecea032
+```bash
+npm install
+npm run dev
+npm run lint
+npm run build
+```
+
+## Note on Data
+
+Prices, promo tags, and verification dates reflect local Toronto snapshots and can change in-store.
