@@ -1,0 +1,38 @@
+[
+  {
+    "id": "oats-1kg",
+    "name": "Large Flake Oats",
+    "brand": "Selection",
+    "category": "grains",
+    "priceCad": 3.49,
+    "unitType": "weight",
+    "quantity": 1000,
+    "unit": "g",
+    "proteinG": 130,
+    "lastVerified": "2026-12-25"
+  },
+  {
+    "id": "eggs-12",
+    "name": "Large Eggs (12 pack)",
+    "brand": "No Name",
+    "category": "dairy-eggs",
+    "priceCad": 4.29,
+    "unitType": "count",
+    "quantity": 12,
+    "unit": "eggs",
+    "proteinG": 72,
+    "lastVerified": "2026-12-25"
+  },
+  {
+    "id": "milk-4l",
+    "name": "2% Milk (4L jug)",
+    "brand": "Neilson",
+    "category": "dairy-eggs",
+    "priceCad": 6.19,
+    "unitType": "volume",
+    "quantity": 4000,
+    "unit": "ml",
+    "proteinG": 136,
+    "lastVerified": "2026-12-25"
+  }
+]
