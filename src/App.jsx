@@ -5,85 +5,94 @@ import {
   getProteinEfficiency,
   getUnitPriceLabel,
 } from "./utils/ratios";
+import { QuickCompareCard } from "./components/QuickCompareCard";
+import { Toolbar } from "./components/Toolbar";
+import { StaplesTable } from "./components/StaplesTable";
+import "./styles/theme.css";
 
 export default function App() {
   const [sortBy, setSortBy] = useState("ratio");
-  const [aPrice, setAPrice] = useState("5.99");
-  const [aGrams, setAGrams] = useState("450");
-  const [bPrice, setBPrice] = useState("10.49");
-  const [bGrams, setBGrams] = useState("900");
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("all");
+  const [onlyOnSale, setOnlyOnSale] = useState(false);
 
-  const sortedItems = useMemo(() => {
-    const copy = [...staples];
-    if (sortBy === "price") {
-      return copy.sort((a, b) => a.priceCad - b.priceCad);
-    }
-    return copy.sort((a, b) => getComparableScore(a) - getComparableScore(b));
-  }, [sortBy]);
+  const [compareA, setCompareA] = useState({ price: "5.99", grams: "450" });
+  const [compareB, setCompareB] = useState({ price: "10.49", grams: "900" });
 
-  const aPer100g = Number(aGrams) > 0 ? (Number(aPrice) / Number(aGrams)) * 100 : null;
-  const bPer100g = Number(bGrams) > 0 ? (Number(bPrice) / Number(bGrams)) * 100 : null;
+  const categories = useMemo(
+    () => [...new Set(staples.map((item) => item.category))].sort(),
+    []
+  );
+
+  const visibleItems = useMemo(() => {
+    const query = search.trim().toLowerCase();
+
+    const filtered = staples.filter((item) => {
+      if (category !== "all" && item.category !== category) return false;
+      if (onlyOnSale && item.salePriceCad == null) return false;
+      if (!query) return true;
+      return `${item.brand} ${item.name} ${item.category}`.toLowerCase().includes(query);
+    });
+
+    return [...filtered].sort((a, b) => {
+      if (sortBy === "price") {
+        const priceA = a.salePriceCad ?? a.priceCad;
+        const priceB = b.salePriceCad ?? b.priceCad;
+        return priceA - priceB;
+      }
+      if (sortBy === "protein") {
+        const pA = getProteinEfficiency(a);
+        const pB = getProteinEfficiency(b);
+        if (pA == null && pB == null) return 0;
+        if (pA == null) return 1;
+        if (pB == null) return -1;
+        return pB - pA;
+      }
+      return getComparableScore(a) - getComparableScore(b);
+    });
+  }, [search, category, onlyOnSale, sortBy]);
+
+  const updateSide = (setter) => (field, value) =>
+    setter((prev) => ({ ...prev, [field]: value }));
 
   return (
-    <main style={{ maxWidth: 820, margin: "2rem auto", fontFamily: "system-ui, sans-serif" }}>
-      <h1>Food Basics Unit-Price Check</h1>
-
-      <section style={{ border: "1px solid #ddd", padding: 16, borderRadius: 8, marginBottom: 24 }}>
-        <h2>Quick Aisle Compare (per 100g)</h2>
-        <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-          <label>
-            Item A Price ($):{" "}
-            <input value={aPrice} onChange={(e) => setAPrice(e.target.value)} size={6} />
-          </label>
-          <label>
-            Item A Size (g):{" "}
-            <input value={aGrams} onChange={(e) => setAGrams(e.target.value)} size={6} />
-          </label>
-          <label>
-            Item B Price ($):{" "}
-            <input value={bPrice} onChange={(e) => setBPrice(e.target.value)} size={6} />
-          </label>
-          <label>
-            Item B Size (g):{" "}
-            <input value={bGrams} onChange={(e) => setBGrams(e.target.value)} size={6} />
-          </label>
+    <main className="app-shell">
+      <header className="hero">
+        <div>
+          <h1>Food Basics Unit-Price Check</h1>
+          <p>Toronto staples · regular & promo prices at a glance</p>
         </div>
-        {aPer100g !== null && bPer100g !== null && (
-          <p style={{ marginTop: 12 }}>
-            A: <strong>${aPer100g.toFixed(2)}/100g</strong> vs B:{" "}
-            <strong>${bPer100g.toFixed(2)}/100g</strong> —{" "}
-            <strong>{aPer100g <= bPer100g ? "Item A wins" : "Item B wins"}</strong>
-          </p>
-        )}
-      </section>
+        <p className="muted" style={{ color: "rgba(247, 251, 248, 0.9)" }}>
+          Showing {visibleItems.length} of {staples.length} verified staples
+        </p>
+      </header>
 
-      <div style={{ marginBottom: 12 }}>
-        <button onClick={() => setSortBy("ratio")}>Sort: Best Unit Ratio</button>{" "}
-        <button onClick={() => setSortBy("price")}>Sort: Lowest Sticker Price</button>
-      </div>
+      <QuickCompareCard
+        aPrice={compareA.price}
+        aGrams={compareA.grams}
+        bPrice={compareB.price}
+        bGrams={compareB.grams}
+        onChangeA={updateSide(setCompareA)}
+        onChangeB={updateSide(setCompareB)}
+      />
 
-      <table width="100%" cellPadding={8} style={{ borderCollapse: "collapse" }}>
-        <thead>
-          <tr style={{ borderBottom: "2px solid #ccc", textAlign: "left" }}>
-            <th>Item</th>
-            <th>Price</th>
-            <th>Unit Ratio</th>
-            <th>Protein Value</th>
-            <th>Verified</th>
-          </tr>
-        </thead>
-        <tbody>
-          {sortedItems.map((item) => (
-            <tr key={item.id} style={{ borderBottom: "1px solid #eee" }}>
-              <td>{item.brand} {item.name}</td>
-              <td>${item.priceCad.toFixed(2)}</td>
-              <td>{getUnitPriceLabel(item)}</td>
-              <td>{getProteinEfficiency(item) ?? "—"}</td>
-              <td>{item.lastVerified}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <Toolbar
+        search={search}
+        onSearchChange={setSearch}
+        category={category}
+        onCategoryChange={setCategory}
+        categories={categories}
+        sortBy={sortBy}
+        onSortChange={setSortBy}
+        onlyOnSale={onlyOnSale}
+        onToggleSale={setOnlyOnSale}
+      />
+
+      <StaplesTable
+        items={visibleItems}
+        getUnitPriceLabel={getUnitPriceLabel}
+        getProteinEfficiency={getProteinEfficiency}
+      />
     </main>
   );
 }

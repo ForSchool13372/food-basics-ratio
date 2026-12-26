@@ -26,3 +26,16 @@ export function getComparableScore(item) {
   }
   return item.priceCad / item.quantity;
 }
+
+export function getProteinPerDollar(item) {
+  const effectivePrice = item.salePriceCad ?? item.priceCad;
+  if (
+    item.proteinG == null ||
+    item.proteinG <= 0 ||
+    effectivePrice == null ||
+    effectivePrice <= 0
+  ) {
+    return null;
+  }
+  return item.proteinG / effectivePrice;
+}
