@@ -1,5 +1,7 @@
 # Food Basics Unit-Price Comparator
 
+**Live Demo:** https://forschool13372.github.io/food-basics-ratio/
+
 A React + Vite web app for comparing grocery staples at Food Basics by normalized unit cost (`g`, `ml`, or `ea`), regular vs. sale pricing, and protein-per-dollar efficiency.
 
 ## Features
@@ -35,7 +37,8 @@ npm run lint
 npm run build
 ```
 
-Example Screenshot
+## Example Screenshot
+
 <img width="748" height="938" alt="image" src="https://github.com/user-attachments/assets/e71c7d62-978f-415f-944e-dac7b6733904" />
 
 ## Note on Data
