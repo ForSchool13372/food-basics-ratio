@@ -1,6 +1,7 @@
 [
   {
     "id": "raspberries-170g",
+    "emoji": "🫐",
     "name": "Raspberries (170 g)",
     "brand": "Generic",
     "category": "produce",
@@ -14,6 +15,7 @@
   },
   {
     "id": "blueberries-170g",
+    "emoji": "🫐",
     "name": "Blueberries (170 g)",
     "brand": "Generic",
     "category": "produce",
@@ -27,6 +29,7 @@
   },
   {
     "id": "clementines-2lb",
+    "emoji": "🍊",
     "name": "Bag of Clementines (2 lb)",
     "brand": "Generic",
     "category": "produce",
@@ -40,6 +43,7 @@
   },
   {
     "id": "grapes-green-1kg",
+    "emoji": "🍇",
     "name": "Seedless Green Grapes (1000 g)",
     "brand": "Generic",
     "category": "produce",
@@ -53,6 +57,7 @@
   },
   {
     "id": "carrots-2lb",
+    "emoji": "🥕",
     "name": "Bag of Carrots (2 lb)",
     "brand": "Generic",
     "category": "produce",
@@ -66,6 +71,7 @@
   },
   {
     "id": "tofu-extra-firm-350g",
+    "emoji": "🧈",
     "name": "Extra Firm Tofu (350 g)",
     "brand": "Sunrise Soya Foods",
     "category": "produce",
@@ -79,6 +85,7 @@
   },
   {
     "id": "eggs-large-selection-12",
+    "emoji": "🥚",
     "name": "Large Eggs (12 pack)",
     "brand": "Selection",
     "category": "dairy-eggs",
@@ -92,6 +99,7 @@
   },
   {
     "id": "eggs-large-selection-18",
+    "emoji": "🥚",
     "name": "Large Eggs (18 pack)",
     "brand": "Selection",
     "category": "dairy-eggs",
@@ -105,6 +113,7 @@
   },
   {
     "id": "eggs-large-selection-30",
+    "emoji": "🥚",
     "name": "Large Eggs Value Pack (30 pack)",
     "brand": "Selection",
     "category": "dairy-eggs",
@@ -118,6 +127,7 @@
   },
   {
     "id": "egg-whites-naturegg-500g",
+    "emoji": "🥛",
     "name": "Simply Egg Whites Liquid (500 g)",
     "brand": "Naturegg",
     "category": "dairy-eggs",
@@ -131,6 +141,7 @@
   },
   {
     "id": "egg-whites-naturegg-1kg",
+    "emoji": "🥛",
     "name": "Simply Egg Whites Liquid (1 kg)",
     "brand": "Naturegg",
     "category": "dairy-eggs",
@@ -144,6 +155,7 @@
   },
   {
     "id": "milk-2pct-beatrice-4l",
+    "emoji": "🥛",
     "name": "2% Milk (4 L)",
     "brand": "Beatrice",
     "category": "dairy-eggs",
@@ -157,6 +169,7 @@
   },
   {
     "id": "milk-2pct-lactantia-4l",
+    "emoji": "🥛",
     "name": "2% Milk PūrFiltre (4 L)",
     "brand": "Lactantia",
     "category": "dairy-eggs",
@@ -170,6 +183,7 @@
   },
   {
     "id": "milk-1pct-beatrice-4l",
+    "emoji": "🥛",
     "name": "1% Milk (4 L)",
     "brand": "Beatrice",
     "category": "dairy-eggs",
@@ -183,6 +197,7 @@
   },
   {
     "id": "greek-yogurt-0pct-irresistible-750g",
+    "emoji": "🥣",
     "name": "0% Plain Greek Yogurt (750 g)",
     "brand": "Irrésistible",
     "category": "dairy-eggs",
@@ -196,6 +211,7 @@
   },
   {
     "id": "greek-yogurt-0pct-oikos-650g",
+    "emoji": "🥣",
     "name": "0% Plain Greek Yogurt High Protein (650 g)",
     "brand": "Oikos",
     "category": "dairy-eggs",
@@ -209,6 +225,7 @@
   },
   {
     "id": "cottage-cheese-2pct-selection-500g",
+    "emoji": "🥣",
     "name": "2% Cottage Cheese (500 g)",
     "brand": "Selection",
     "category": "dairy-eggs",
@@ -222,6 +239,7 @@
   },
   {
     "id": "butter-salted-selection-454g",
+    "emoji": "🧈",
     "name": "Salted Butter (454 g)",
     "brand": "Selection",
     "category": "dairy-eggs",
@@ -235,6 +253,7 @@
   },
   {
     "id": "cheddar-mild-selection-400g",
+    "emoji": "🧀",
     "name": "Mild Marbled Cheddar Cheese (400 g)",
     "brand": "Selection",
     "category": "dairy-eggs",
@@ -248,6 +267,7 @@
   },
   {
     "id": "cheddar-marble-black-diamond-400g",
+    "emoji": "🧀",
     "name": "Marble Cheddar Cheese (400 g)",
     "brand": "Black Diamond",
     "category": "dairy-eggs",
@@ -261,6 +281,7 @@
   },
   {
     "id": "pasta-macaroni-selection-900g",
+    "emoji": "🍝",
     "name": "Macaroni Pasta (900 g)",
     "brand": "Selection",
     "category": "pantry",
@@ -274,6 +295,7 @@
   },
   {
     "id": "pasta-fusilli-selection-900g",
+    "emoji": "🍝",
     "name": "Fusilli Pasta (900 g)",
     "brand": "Selection",
     "category": "pantry",
@@ -287,6 +309,7 @@
   },
   {
     "id": "pasta-spaghetti-selection-900g",
+    "emoji": "🍝",
     "name": "Spaghetti (900 g)",
     "brand": "Selection",
     "category": "pantry",
@@ -300,6 +323,7 @@
   },
   {
     "id": "flour-all-purpose-selection-2500g",
+    "emoji": "🌾",
     "name": "All-Purpose Flour (2.5 kg)",
     "brand": "Selection",
     "category": "pantry",
@@ -313,6 +337,7 @@
   },
   {
     "id": "peanut-butter-smooth-kraft-1kg",
+    "emoji": "🥜",
     "name": "Smooth Peanut Butter (1 kg)",
     "brand": "Kraft",
     "category": "pantry",
@@ -326,6 +351,7 @@
   },
   {
     "id": "tuna-flaked-light-selection-170g",
+    "emoji": "🐟",
     "name": "Flaked Light Tuna in Water (170 g)",
     "brand": "Selection",
     "category": "pantry",
@@ -339,6 +365,7 @@
   },
   {
     "id": "tuna-light-chunks-clover-leaf-170g",
+    "emoji": "🐟",
     "name": "Light Tuna Chunks in Water (170 g)",
     "brand": "Clover Leaf",
     "category": "pantry",
@@ -352,6 +379,7 @@
   },
   {
     "id": "chickpeas-selection-540ml",
+    "emoji": "🥫",
     "name": "Chickpeas (540 mL)",
     "brand": "Selection",
     "category": "pantry",
@@ -365,6 +393,7 @@
   },
   {
     "id": "black-beans-selection-540ml",
+    "emoji": "🥫",
     "name": "Black Beans (540 mL)",
     "brand": "Selection",
     "category": "pantry",
@@ -378,6 +407,7 @@
   },
   {
     "id": "kidney-beans-dark-red-selection-540ml",
+    "emoji": "🥫",
     "name": "Dark Red Kidney Beans (540 mL)",
     "brand": "Selection",
     "category": "pantry",
@@ -391,6 +421,7 @@
   },
   {
     "id": "diced-tomatoes-selection-796ml",
+    "emoji": "🍅",
     "name": "Diced Tomatoes (796 mL)",
     "brand": "Selection",
     "category": "pantry",
@@ -404,6 +435,7 @@
   },
   {
     "id": "sugar-granulated-redpath-2kg",
+    "emoji": "🍬",
     "name": "Special Fine Granulated Sugar (2 kg)",
     "brand": "Redpath",
     "category": "pantry",
@@ -417,6 +449,7 @@
   },
   {
     "id": "ketchup-heinz-1l",
+    "emoji": "🍅",
     "name": "Tomato Ketchup (1 L)",
     "brand": "Heinz",
     "category": "pantry",

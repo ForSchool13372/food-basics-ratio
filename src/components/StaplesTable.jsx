@@ -1,7 +1,13 @@
 import "../styles/theme.css";
 import { formatAisleLabel } from "../utils/labels";
 
-export function StaplesTable({ items, getUnitPriceLabel, getProteinEfficiency }) {
+export function StaplesTable({
+  items,
+  getUnitPriceLabel,
+  getProteinEfficiency,
+  selectedIds = { a: null, b: null },
+  onSelectItem,
+}) {
   if (items.length === 0) {
     return <p className="muted">No staples match your current filters.</p>;
   }
@@ -11,6 +17,7 @@ export function StaplesTable({ items, getUnitPriceLabel, getProteinEfficiency })
       <table className="staples-table">
         <thead>
           <tr>
+            <th>Compare</th>
             <th>Item</th>
             <th>Aisle</th>
             <th>Price</th>
@@ -23,10 +30,28 @@ export function StaplesTable({ items, getUnitPriceLabel, getProteinEfficiency })
           {items.map((item) => {
             const effectivePrice = item.salePriceCad ?? item.priceCad;
             const proteinValue = getProteinEfficiency(item);
+            const isA = selectedIds.a === item.id;
+            const isB = selectedIds.b === item.id;
 
             return (
-              <tr key={item.id}>
+              <tr
+                key={item.id}
+                onClick={() => onSelectItem?.(item)}
+                style={{
+                  cursor: "pointer",
+                  background: isA || isB ? "rgba(34, 197, 94, 0.12)" : undefined,
+                }}
+                title="Click to compare in Quick Aisle Compare"
+              >
+                <td style={{ width: 70, fontWeight: 600 }}>
+                  {isA ? "Item A" : isB ? "Item B" : <span className="muted">Select</span>}
+                </td>
                 <td>
+                  {item.emoji && (
+                    <span aria-hidden="true" style={{ marginRight: 6 }}>
+                      {item.emoji}
+                    </span>
+                  )}
                   <strong>{item.brand}</strong> {item.name}
                 </td>
                 <td>{formatAisleLabel(item.category)}</td>
