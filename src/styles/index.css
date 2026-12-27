@@ -1,0 +1,4 @@
+/* src/styles/index.css */
+@import "./tokens.css";
+@import "./table.css";
+@import "./shopping-list.css";
