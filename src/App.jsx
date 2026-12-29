@@ -9,6 +9,7 @@ import { QuickCompareCard } from "./components/QuickCompareCard";
 import { Toolbar } from "./components/Toolbar";
 import { StaplesTable } from "./components/StaplesTable";
 import { ShoppingListDrawer } from "./components/ShoppingListDrawer";
+import { BudgetSummaryBar } from "./components/BudgetSummaryBar";
 import "./styles/index.css";
 
 const CART_STORAGE_KEY = "food_basics_cart_v1";
@@ -76,6 +77,22 @@ export default function App() {
         if (!entry.checked) next[id] = entry;
       }
       return next;
+    });
+  };
+
+    const handleSetQty = (id, nextQty) => {
+    setCart((prev) => {
+      const existing = prev[id];
+      if (!existing) return prev;
+      if (nextQty <= 0) {
+        const next = { ...prev };
+        delete next[id];
+        return next;
+      }
+      return {
+        ...prev,
+        [id]: { ...existing, qty: nextQty },
+      };
     });
   };
 
@@ -219,6 +236,8 @@ export default function App() {
         onToggleSale={setOnlyOnSale}
       />
 
+      <BudgetSummaryBar staples={staples} cart={cart} />
+
       <StaplesTable
         items={visibleItems}
         getUnitPriceLabel={getUnitPriceLabel}
@@ -234,6 +253,7 @@ export default function App() {
         staples={staples}
         cart={cart}
         onUpdateQty={handleUpdateQty}
+        onSetQty={handleSetQty}
         onToggleCheck={handleToggleCheck}
         onClearChecked={handleClearChecked}
         onClearAll={handleClearAll}

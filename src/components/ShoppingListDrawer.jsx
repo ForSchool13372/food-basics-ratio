@@ -5,11 +5,13 @@ export function ShoppingListDrawer({
   staples,
   cart, // { [itemId]: { qty: number, checked: boolean } }
   onUpdateQty,
+  onSetQty, // (itemId, nextQty) => void — remove item if <= 0
   onToggleCheck,
   onClearChecked,
   onClearAll,
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [draftQtys, setDraftQtys] = useState({}); // { [itemId]: string }
 
   const summary = useMemo(() => {
     const entries = Object.entries(cart)
@@ -35,7 +37,6 @@ export function ShoppingListDrawer({
     const totalSavings = entries.reduce((sum, e) => sum + e.lineSavings, 0);
     const checkedCount = entries.filter((e) => e.checked).length;
 
-    // Group by aisle for faster in-store walking
     const byAisle = entries.reduce((acc, entry) => {
       const aisle = entry.category || "other";
       if (!acc[aisle]) acc[aisle] = [];
@@ -52,6 +53,33 @@ export function ShoppingListDrawer({
       checkedCount,
     };
   }, [cart, staples]);
+
+  const commitDraftQty = (itemId, fallbackQty) => {
+    const key = String(itemId);
+    const raw = draftQtys[key];
+
+    // Clear draft entry when committing
+    setDraftQtys((prev) => {
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+
+    if (raw === undefined) return;
+    const trimmed = raw.trim();
+    if (trimmed === "") {
+      onSetQty?.(itemId, fallbackQty);
+      return;
+    }
+
+    const parsed = Math.floor(Number(trimmed));
+    if (!Number.isFinite(parsed)) {
+      onSetQty?.(itemId, fallbackQty);
+      return;
+    }
+
+    onSetQty?.(itemId, Math.max(0, parsed));
+  };
 
   if (summary.entries.length === 0) return null;
 
@@ -90,51 +118,86 @@ export function ShoppingListDrawer({
             {summary.byAisle.map(([aisle, items]) => (
               <div key={aisle} className="cart-aisle-group">
                 <div className="cart-aisle-title">{formatAisleLabel(aisle)}</div>
-                {items.map((item) => (
-                  <div
-                    key={item.id}
-                    className={`cart-row ${item.checked ? "is-checked" : ""}`}
-                  >
-                    <label className="cart-row-main">
-                      <input
-                        type="checkbox"
-                        checked={item.checked}
-                        onChange={() => onToggleCheck(item.id)}
-                      />
-                      <span className="cart-row-name">
-                        {item.emoji && (
-                          <span aria-hidden="true" style={{ marginRight: 5 }}>
-                            {item.emoji}
-                          </span>
-                        )}
-                        <strong>{item.brand}</strong> {item.name}
-                      </span>
-                    </label>
+                {items.map((item) => {
+                  const key = String(item.id);
+                  const inputValue = draftQtys[key] ?? String(item.qty);
 
-                    <div className="cart-row-controls">
-                      <div className="qty-stepper">
-                        <button
-                          type="button"
-                          aria-label={`Decrease quantity of ${item.name}`}
-                          onClick={() => onUpdateQty(item.id, -1)}
-                        >
-                          −
-                        </button>
-                        <span>{item.qty}</span>
-                        <button
-                          type="button"
-                          aria-label={`Increase quantity of ${item.name}`}
-                          onClick={() => onUpdateQty(item.id, 1)}
-                        >
-                          +
-                        </button>
+                  return (
+                    <div
+                      key={item.id}
+                      className={`cart-row ${item.checked ? "is-checked" : ""}`}
+                    >
+                      <label className="cart-row-main">
+                        <input
+                          type="checkbox"
+                          checked={item.checked}
+                          onChange={() => onToggleCheck(item.id)}
+                        />
+                        <span className="cart-row-name">
+                          {item.emoji && (
+                            <span aria-hidden="true" style={{ marginRight: 5 }}>
+                              {item.emoji}
+                            </span>
+                          )}
+                          <strong>{item.brand}</strong> {item.name}
+                        </span>
+                      </label>
+
+                      <div className="cart-row-controls">
+                        <div className="qty-stepper">
+                          <button
+                            type="button"
+                            aria-label={`Decrease quantity of ${item.name}`}
+                            onClick={() => onUpdateQty(item.id, -1)}
+                          >
+                            −
+                          </button>
+                          <input
+                            type="number"
+                            inputMode="numeric"
+                            min={0}
+                            step={1}
+                            className="qty-input"
+                            aria-label={`Quantity of ${item.name}`}
+                            value={inputValue}
+                            onFocus={(e) => e.target.select()}
+                            onChange={(e) => {
+                              const nextVal = e.target.value;
+                              setDraftQtys((prev) => ({ ...prev, [key]: nextVal }));
+                              const parsed = Math.floor(Number(nextVal));
+                              if (nextVal.trim() !== "" && Number.isFinite(parsed) && parsed > 0) {
+                                onSetQty?.(item.id, parsed);
+                              }
+                            }}
+                            onBlur={() => commitDraftQty(item.id, item.qty)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") {
+                                e.currentTarget.blur();
+                              } else if (e.key === "Escape") {
+                                setDraftQtys((prev) => {
+                                  const next = { ...prev };
+                                  delete next[key];
+                                  return next;
+                                });
+                                e.currentTarget.blur();
+                              }
+                            }}
+                          />
+                          <button
+                            type="button"
+                            aria-label={`Increase quantity of ${item.name}`}
+                            onClick={() => onUpdateQty(item.id, 1)}
+                          >
+                            +
+                          </button>
+                        </div>
+                        <span className="cart-line-price">
+                          ${item.lineTotal.toFixed(2)}
+                        </span>
                       </div>
-                      <span className="cart-line-price">
-                        ${item.lineTotal.toFixed(2)}
-                      </span>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             ))}
           </div>
