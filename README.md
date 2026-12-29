@@ -16,7 +16,7 @@ A lightweight **React + Vite** web app for comparing grocery staples at Food Bas
 ## Preview
 
 <p align="center">
-  <img width="748" alt="Food Basics Unit-Price Comparator screenshot" src="[https://github.com/user-attachments/assets/e71c7d62-978f-415f-944e-dac7b6733904](https://github.com/user-attachments/assets/e71c7d62-978f-415f-944e-dac7b6733904)" />
+<img width="1115" height="921" alt="image" src="https://github.com/user-attachments/assets/7452c76c-d978-471f-ae80-6cd7328bbd01" />
 </p>
 
 ## Project Structure
