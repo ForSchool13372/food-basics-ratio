@@ -1,11 +1,13 @@
 import { useMemo, useState } from "react";
 import { formatAisleLabel } from "../utils/labels";
+import { findBetterSwap } from "../utils/ratios";
 
 export function ShoppingListDrawer({
   staples,
   cart, // { [itemId]: { qty: number, checked: boolean } }
   onUpdateQty,
   onSetQty, // (itemId, nextQty) => void — remove item if <= 0
+  onSwapItem, // (oldId, newId) => void
   onToggleCheck,
   onClearChecked,
   onClearAll,
@@ -23,6 +25,7 @@ export function ShoppingListDrawer({
           item.salePriceCad != null && item.priceCad > item.salePriceCad
             ? (item.priceCad - item.salePriceCad) * state.qty
             : 0;
+        const swap = onSwapItem ? findBetterSwap(item, staples) : null;
         return {
           ...item,
           qty: state.qty,
@@ -30,6 +33,7 @@ export function ShoppingListDrawer({
           unitPrice,
           lineTotal: unitPrice * state.qty,
           lineSavings: regularSavings,
+          swap,
         };
       })
       .filter(Boolean);
@@ -62,7 +66,7 @@ export function ShoppingListDrawer({
       totalSavings,
       checkedCount,
     };
-  }, [cart, staples]);
+  }, [cart, staples, onSwapItem]);
 
   const commitDraftQty = (itemId, fallbackQty) => {
     const key = String(itemId);
@@ -145,6 +149,7 @@ export function ShoppingListDrawer({
                       <div
                         key={item.id}
                         className={`cart-row ${item.checked ? "is-checked" : ""}`}
+                        style={{ flexWrap: "wrap" }}
                       >
                         <label className="cart-row-main">
                           <input
@@ -235,6 +240,28 @@ export function ShoppingListDrawer({
                             )}
                           </div>
                         </div>
+
+                        {item.swap && !item.checked && (
+                          <div style={{ width: "100%", paddingLeft: 24, marginTop: 4 }}>
+                            <button
+                              type="button"
+                              onClick={() => onSwapItem(item.id, item.swap.item.id)}
+                              style={{
+                                fontSize: "0.72rem",
+                                background: "#ecfdf5",
+                                color: "#14532d",
+                                border: "1px solid #bbf7d0",
+                                borderRadius: 999,
+                                padding: "2px 8px",
+                                cursor: "pointer",
+                                fontWeight: 600,
+                                textAlign: "left",
+                              }}
+                            >
+                              Swap → {item.swap.item.brand} {item.swap.item.name} ({item.swap.label})
+                            </button>
+                          </div>
+                        )}
                       </div>
                     );
                   })}

@@ -80,7 +80,7 @@ export default function App() {
     });
   };
 
-    const handleSetQty = (id, nextQty) => {
+  const handleSetQty = (id, nextQty) => {
     setCart((prev) => {
       const existing = prev[id];
       if (!existing) return prev;
@@ -93,6 +93,25 @@ export default function App() {
         ...prev,
         [id]: { ...existing, qty: nextQty },
       };
+    });
+  };
+
+  const handleSwapItem = (oldId, newId) => {
+    const oldKey = String(oldId);
+    const newKey = String(newId);
+    if (oldKey === newKey) return;
+
+    setCart((prev) => {
+      const existing = prev[oldKey];
+      if (!existing) return prev;
+      const next = { ...prev };
+      delete next[oldKey];
+      const target = next[newKey] || { qty: 0, checked: false };
+      next[newKey] = {
+        qty: target.qty + existing.qty,
+        checked: target.checked && existing.checked,
+      };
+      return next;
     });
   };
 
@@ -254,6 +273,7 @@ export default function App() {
         cart={cart}
         onUpdateQty={handleUpdateQty}
         onSetQty={handleSetQty}
+        onSwapItem={handleSwapItem}
         onToggleCheck={handleToggleCheck}
         onClearChecked={handleClearChecked}
         onClearAll={handleClearAll}
